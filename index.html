@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warren Naik - Professional Portfolio</title>
+    <style>
+        /* Reset and base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e5e5e5;
+            background: #0a0a0a;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(255, 255, 255, 0.05);
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid #333;
+        }
+
+        header h1 {
+            color: #ffffff;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #b0b0b0;
+            font-size: 1.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .student-info {
+            color: #888;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        nav[aria-label="Primary"] {
+            background: #1a1a1a;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a:focus,
+        nav a:hover {
+            color: #b0b0b0;
+            outline: none;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #ffffff;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after,
+        nav a:focus::after {
+            width: 100%;
+        }
+
+        main > section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #242424 100%);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+
+        main > section h2 {
+            color: #ffffff;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            border-bottom: 3px solid #ffffff;
+            padding-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        main > section p {
+            color: #d0d0d0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: #0f0f0f;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #444;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover,
+        .skill-category:focus-within {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+            border-color: #666;
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #333;
+            color: #b0b0b0;
+            transition: color 0.3s;
+        }
+
+        .skill-category li:hover,
+        .skill-category li:focus {
+            color: #ffffff;
+            outline: none;
+        }
+
+        .skill-category li:last-child {
+            border-bottom: none;
+        }
+
+        .project-card {
+            background: #0f0f0f;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid #ffffff;
+            transition: all 0.3s;
+            border: 1px solid #333;
+        }
+
+        .project-card:hover,
+        .project-card:focus-within {
+            transform: translateX(15px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
+            border-left-color: #b0b0b0;
+        }
+
+        .project-card h3 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .project-card p {
+            color: #b0b0b0;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .project-card ul {
+            margin-left: 2rem;
+            color: #b0b0b0;
+        }
+
+        .project-card ul li {
+            margin: 0.5rem 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-tag {
+            background: #ffffff;
+            color: #0a0a0a;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .tech-tag:hover,
+        .tech-tag:focus {
+            background: #d0d0d0;
+            transform: scale(1.05);
+            outline: none;
+        }
+
+        .education-item {
+            background: #0f0f0f;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid #ffffff;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .education-item:hover,
+        .education-item:focus-within {
+            border-left-color: #b0b0b0;
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.1);
+        }
+
+        .education-item h3 {
+            color: #ffffff;
+            margin-bottom: 0.8rem;
+            font-size: 1.6rem;
+        }
+
+        .education-item p {
+            color: #b0b0b0;
+            font-size: 1.05rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: #0f0f0f;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #444;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover,
+        .contact-card:focus-within {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
+            border-color: #666;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 1rem;
+            color: #ffffff;
+            font-size: 1.4rem;
+        }
+
+        .contact-card p {
+            color: #b0b0b0;
+            word-wrap: break-word;
+        }
+
+        .game-container {
+            background: #0f0f0f;
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #333;
+            margin-bottom: 2rem;
+        }
+
+        .game-container h3 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .app-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #d0d0d0 100%);
+            color: #0a0a0a;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 0.5rem;
+            transition: all 0.3s;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            user-select: none;
+            min-width: 120px;
+        }
+
+        .app-btn:hover,
+        .app-btn:focus {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, #d0d0d0 0%, #b0b0b0 100%);
+            outline: none;
+        }
+
+        .game-board {
+            display: inline-grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-template-rows: repeat(3, 120px);
+            gap: 15px;
+            margin: 2rem auto;
+        }
+
+        .game-cell {
+            background: #0a0a0a;
+            border: 3px solid #ffffff;
+            border-radius: 12px;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-cell:hover,
+        .game-cell:focus {
+            background: #1a1a1a;
+            transform: scale(1.05);
+            outline: none;
+        }
+
+        .game-status {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+        }
+
+        input,
+        select {
+            background: #0a0a0a;
+            border: 2px solid #555;
+            color: #e5e5e5;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin: 0.5rem;
+            min-width: 200px;
+            transition: border-color 0.3s;
+            user-select: text;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #ffffff;
+        }
+
+        .calc-display {
+            background: #0a0a0a;
+            color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: right;
+            border: 2px solid #555;
+            min-height: 60px;
+            user-select: none;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .calc-btn {
+            background: #2d2d2d;
+            color: white;
+            border: 2px solid #555;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .calc-btn:hover,
+        .calc-btn:focus {
+            background: #404040;
+            transform: scale(1.05);
+            border-color: #777;
+            outline: none;
+        }
+
+        .output-box {
+            background: #0a0a0a;
+            border: 2px solid #555;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            color: #d0d0d0;
+            font-size: 1.2rem;
+            min-height: 80px;
+            user-select: none;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+        }
+
+        footer p {
+            color: #b0b0b0;
+            margin: 0.5rem 0;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        footer a:hover,
+        footer a:focus {
+            color: #d0d0d0;
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(3, 90px);
+                grid-template-rows: repeat(3, 90px);
+            }
+
+            main > section {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Memory game grid */
+        #memoryGrid {
+            display: grid;
+            grid-template-columns: repeat(4, 70px);
+            grid-gap: 15px;
+            justify-content: center;
+            margin: 0 auto;
+            user-select: none;
+        }
+
+        .memory-card {
+            background-color: #0a0a0a;
+            border: 2px solid #555;
+            border-radius: 12px;
+            font-size: 2.5rem;
+            color: transparent;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: color 0.3s, background-color 0.3s;
+            user-select: none;
+            outline-offset: 2px;
+        }
+
+        .memory-card.flipped,
+        .memory-card.matched {
+            color: #ffffff;
+            background-color: #1a1a1a;
+            cursor: default;
+            border-color: #888;
+        }
+
+        .memory-card:focus {
+            outline: 2px solid #fff;
+        }
+
+        /* ------------------------------------------------------------------
+           Barista Robot additional/enhanced styles (inserted from user's new code)
+           ------------------------------------------------------------------ */
+        /* Keep these rules specific so they don't clash with the general styles above */
+        .barista-container {
+            background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #4a2d6e;
+            box-shadow: 0 15px 50px rgba(138, 43, 226, 0.4);
+        }
+
+        .barista-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .barista-header h3 {
+            color: #d4a5ff;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(212, 165, 255, 0.5);
+        }
+
+        .barista-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .drink-card {
+            background: linear-gradient(135deg, #2d1b4e 0%, #3d2b5e 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid #5a3d8e;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .drink-card:hover {
+            transform: scale(1.05);
+            border-color: #d4a5ff;
+            box-shadow: 0 8px 30px rgba(212, 165, 255, 0.5);
+        }
+
+        .drink-card.selected {
+            border-color: #d4a5ff;
+            background: linear-gradient(135deg, #3d2b5e 0%, #4d3b6e 100%);
+            box-shadow: 0 0 30px rgba(212, 165, 255, 0.6);
+        }
+
+        .drink-emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .drink-name {
+            color: #d4a5ff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .drink-price {
+            color: #a0a0a0;
+            font-size: 1rem;
+        }
+
+        .customization-panel {
+            background: linear-gradient(135deg, #0f0922 0%, #1f1432 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 2px solid #4a2d6e;
+        }
+
+        .custom-option {
+            margin-bottom: 1.5rem;
+        }
+
+        .custom-option label {
+            color: #d4a5ff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .size-options, .addon-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            background: #2d1b4e;
+            color: #d4a5ff;
+            border: 2px solid #5a3d8e;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .option-btn:hover {
+            background: #3d2b5e;
+            border-color: #d4a5ff;
+        }
+
+        .option-btn.active {
+            background: linear-gradient(135deg, #8a2be2 0%, #d4a5ff 100%);
+            color: #0a0a0a;
+            border-color: #d4a5ff;
+            box-shadow: 0 0 20px rgba(212, 165, 255, 0.6);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .qty-btn {
+            background: #2d1b4e;
+            color: #d4a5ff;
+            border: 2px solid #5a3d8e;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover {
+            background: #3d2b5e;
+            border-color: #d4a5ff;
+            transform: scale(1.1);
+        }
+
+        .qty-display {
+            color: #d4a5ff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .order-summary {
+            background: linear-gradient(135deg, #0f0922 0%, #1f1432 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #8a2be2;
+            margin-bottom: 2rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            color: #d4a5ff;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .total-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #d4a5ff;
+            text-shadow: 0 0 15px rgba(212, 165, 255, 0.5);
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, #8a2be2 0%, #d4a5ff 100%);
+            color: #0a0a0a;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(138, 43, 226, 0.5);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(138, 43, 226, 0.8);
+        }
+
+        .order-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .barista-output {
+            background: linear-gradient(135deg, #0f0922 0%, #1f1432 100%);
+            border: 2px solid #8a2be2;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            color: #d4a5ff;
+            font-size: 1.2rem;
+            min-height: 100px;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .barista-menu { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WARREN NAIK</h1>
+            <p>Aspiring IT Professional | Developer | Problem Solver</p>
+            <div class="student-info">
+                <p>Student ID: 35731273 | Murdoch University Dubai</p>
+            </div>
+        </header>
+
+        <nav aria-label="Primary">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#apps">Interactive Apps</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="about" tabindex="-1">
+                <h2>About Me</h2>
+                <p>Welcome to my professional portfolio! I am a passionate IT student with a strong foundation in programming, database management, and cloud technologies. Currently pursuing my degree in Information Technology at Murdoch University Dubai, I am eager to apply my skills in real-world scenarios through internships and collaborative projects.</p>
+                <p>My journey in technology began in Grade 12 with Python programming, and has since expanded to include various languages, frameworks, and cloud platforms. I believe in continuous learning and staying updated with the latest industry trends.</p>
+            </section>
+
+            <section id="education" tabindex="-1">
+                <h2>Education</h2>
+                <article class="education-item" tabindex="0">
+                    <h3>Bachelor of Information Technology</h3>
+                    <p><strong>Murdoch University Dubai</strong> | Current</p>
+                    <p>Relevant Coursework: Server Environments and Architectures (ICT171), Programming Fundamentals, Data Structures, Network Systems</p>
+                </article>
+                <article class="education-item" tabindex="0">
+                    <h3>High School Diploma</h3>
+                    <p><strong>GEMS Our Own English High School</strong></p>
+                    <p>Focus: Computer Science, Mathematics</p>
+                    <p>Completed advanced Python programming and database management courses</p>
+                </article>
+            </section>
+
+            <section id="skills" tabindex="-1">
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <section class="skill-category" tabindex="0" aria-label="Programming Languages">
+                        <h3>Programming Languages</h3>
+                        <ul>
+                            <li>Python (Advanced)</li>
+                            <li>C Language (Current Study)</li>
+                            <li>HTML &amp; CSS</li>
+                            <li>SQL</li>
+                        </ul>
+                    </section>
+                    <section class="skill-category" tabindex="0" aria-label="Databases and Data">
+                        <h3>Databases &amp; Data</h3>
+                        <ul>
+                            <li>MySQL</li>
+                            <li>Pandas (Data Analysis)</li>
+                            <li>Database Design</li>
+                            <li>Data Structures</li>
+                        </ul>
+                    </section>
+                    <section class="skill-category" tabindex="0" aria-label="Creative and Media">
+                        <h3>Creative &amp; Media</h3>
+                        <ul>
+                            <li>Blender (3D Modeling)</li>
+                            <li>FL Studio (Music Production)</li>
+                            <li>Game Development</li>
+                            <li>UI/UX Design</li>
+                        </ul>
+                    </section>
+                    <section class="skill-category" tabindex="0" aria-label="Cloud and Servers">
+                        <h3>Cloud &amp; Servers</h3>
+                        <ul>
+                            <li>Amazon AWS</li>
+                            <li>Windows Server 2022</li>
+                            <li>IIS Configuration</li>
+                            <li>Cloud Infrastructure (IaaS)</li>
+                        </ul>
+                    </section>
+                    <section class="skill-category" tabindex="0" aria-label="Tools and Technologies">
+                        <h3>Tools &amp; Technologies</h3>
+                        <ul>
+                            <li>Git &amp; GitHub</li>
+                            <li>Version Control</li>
+                            <li>Command Line Interface</li>
+                            <li>Documentation</li>
+                        </ul>
+                    </section>
+                </div>
+            </section>
+
+            <section id="projects" tabindex="-1">
+                <h2>Projects</h2>
+
+                <article class="project-card" tabindex="0">
+                    <h3>Interactive Web Portfolio</h3>
+                    <p>Designed and developed a fully responsive portfolio website featuring interactive games and applications. Showcases technical skills through hands-on demonstrations of Python game logic, data processing, and creative problem-solving.</p>
+                    <p><strong>Key Achievements:</strong></p>
+                    <ul>
+                        <li>Created multiple interactive JavaScript applications</li>
+                        <li>Implemented game mechanics including Snake and Memory Matching</li>
+                        <li>Designed responsive UI with modern CSS techniques</li>
+                    </ul>
+                    <div class="tech-stack" aria-label="Technologies used">
+                        <span class="tech-tag" tabindex="0">HTML/CSS</span>
+                        <span class="tech-tag" tabindex="0">JavaScript</span>
+                        <span class="tech-tag" tabindex="0">Game Development</span>
+                        <span class="tech-tag" tabindex="0">Responsive Design</span>
+                    </div>
+                </article>
+
+                <article class="project-card" tabindex="0">
+                    <h3>Python Data Analysis Tool</h3>
+                    <p>Built a data analysis application using Python and Pandas to process and visualize large datasets. Integrated MySQL database for efficient data storage and retrieval.</p>
+                    <p><strong>Key Achievements:</strong></p>
+                    <ul>
+                        <li>Processed datasets with 10,000+ records</li>
+                        <li>Created interactive data visualizations</li>
+                        <li>Optimized SQL queries for performance</li>
+                    </ul>
+                    <div class="tech-stack" aria-label="Technologies used">
+                        <span class="tech-tag" tabindex="0">Python</span>
+                        <span class="tech-tag" tabindex="0">Pandas</span>
+                        <span class="tech-tag" tabindex="0">MySQL</span>
+                        <span class="tech-tag" tabindex="0">Data Visualization</span>
+                    </div>
+                </article>
+
+                <article class="project-card" tabindex="0">
+                    <h3>Python Game Development</h3>
+                    <p>Created interactive games using Python, demonstrating object-oriented programming principles and game logic implementation. See the interactive demos in the apps section!</p>
+                    <p><strong>Key Achievements:</strong></p>
+                    <ul>
+                        <li>Implemented game logic and AI opponents</li>
+                        <li>Designed user-friendly interfaces</li>
+                        <li>Applied OOP principles and algorithms</li>
+                    </ul>
+                    <div class="tech-stack" aria-label="Technologies used">
+                        <span class="tech-tag" tabindex="0">Python</span>
+                        <span class="tech-tag" tabindex="0">Game Logic</span>
+                        <span class="tech-tag" tabindex="0">Algorithms</span>
+                    </div>
+                </article>
+
+                <article class="project-card" tabindex="0">
+                    <h3>C Language Systems Programming</h3>
+                    <p>Currently developing low-level programs in C as part of university coursework, focusing on memory management, pointers, and system-level operations.</p>
+                    <p><strong>Learning Focus:</strong></p>
+                    <ul>
+                        <li>Memory allocation and management</li>
+                        <li>Pointer manipulation and data structures</li>
+                        <li>File I/O and system calls</li>
+                    </ul>
+                    <div class="tech-stack" aria-label="Technologies used">
+                        <span class="tech-tag" tabindex="0">C Language</span>
+                        <span class="tech-tag" tabindex="0">Systems Programming</span>
+                        <span class="tech-tag" tabindex="0">Memory Management</span>
+                    </div>
+                </article>
+            </section>
+
+            <section id="apps" tabindex="-1">
+                <h2>Interactive Applications</h2>
+
+                <!-- ======= NEW Enhanced Barista Robot (REPLACED the old simple barista) ======= -->
+                <div class="barista-container" role="region" aria-label="Barista Robot Café">
+                    <div class="barista-header">
+                        <h3>☕ Barista Robot Café</h3>
+                        <p style="color: #a0a0a0;">Welcome! Create your perfect drink</p>
+                    </div>
+
+                    <div class="barista-menu" id="baristaMenu">
+                        <div class="drink-card" data-drink="Espresso" data-price="3.50">
+                            <div class="drink-emoji">☕</div>
+                            <div class="drink-name">Espresso</div>
+                            <div class="drink-price">$3.50</div>
+                        </div>
+                        <div class="drink-card" data-drink="Cappuccino" data-price="4.00">
+                            <div class="drink-emoji">🥛</div>
+                            <div class="drink-name">Cappuccino</div>
+                            <div class="drink-price">$4.00</div>
+                        </div>
+                        <div class="drink-card" data-drink="Latte" data-price="4.50">
+                            <div class="drink-emoji">☕</div>
+                            <div class="drink-name">Latte</div>
+                            <div class="drink-price">$4.50</div>
+                        </div>
+                        <div class="drink-card" data-drink="Americano" data-price="3.00">
+                            <div class="drink-emoji">☕</div>
+                            <div class="drink-name">Americano</div>
+                            <div class="drink-price">$3.00</div>
+                        </div>
+                        <div class="drink-card" data-drink="Mocha" data-price="5.00">
+                            <div class="drink-emoji">🍫</div>
+                            <div class="drink-name">Mocha</div>
+                            <div class="drink-price">$5.00</div>
+                        </div>
+                        <div class="drink-card" data-drink="Cold Brew" data-price="4.50">
+                            <div class="drink-emoji">🧊</div>
+                            <div class="drink-name">Cold Brew</div>
+                            <div class="drink-price">$4.50</div>
+                        </div>
+                    </div>
+
+                    <div class="customization-panel" aria-live="polite">
+                        <div class="custom-option">
+                            <label>Size</label>
+                            <div class="size-options" role="radiogroup" aria-label="Size options">
+                                <button class="option-btn" data-size="Small" data-price-mod="0" role="radio" aria-checked="false">Small</button>
+                                <button class="option-btn active" data-size="Medium" data-price-mod="0" role="radio" aria-checked="true">Medium</button>
+                                <button class="option-btn" data-size="Large" data-price-mod="1.00" role="radio" aria-checked="false">Large (+$1.00)</button>
+                            </div>
+                        </div>
+
+                        <div class="custom-option">
+                            <label>Add-ons</label>
+                            <div class="addon-options" role="group" aria-label="Add-ons">
+                                <button class="option-btn" data-addon="Extra Shot" data-addon-price="0.50" aria-pressed="false">Extra Shot (+$0.50)</button>
+                                <button class="option-btn" data-addon="Whipped Cream" data-addon-price="0.75" aria-pressed="false">Whipped Cream (+$0.75)</button>
+                                <button class="option-btn" data-addon="Caramel Drizzle" data-addon-price="0.50" aria-pressed="false">Caramel (+$0.50)</button>
+                                <button class="option-btn" data-addon="Vanilla Syrup" data-addon-price="0.50" aria-pressed="false">Vanilla (+$0.50)</button>
+                            </div>
+                        </div>
+
+                        <div class="custom-option">
+                            <label>Quantity</label>
+                            <div class="quantity-control">
+                                <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                                <div class="qty-display" id="qtyDisplay" aria-live="polite">1</div>
+                                <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-summary" id="orderSummary" style="display: none;">
+                        <h4 style="color: #d4a5ff; margin-bottom: 1rem; font-size: 1.5rem;">Order Summary</h4>
+                        <div class="summary-item">
+                            <span>Drink:</span>
+                            <span id="summaryDrink">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Size:</span>
+                            <span id="summarySize">-</span>
+                        </div>
+                        <div class="summary-item" id="summaryAddons" style="display: none;">
+                            <span>Add-ons:</span>
+                            <span id="summaryAddonsList">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Quantity:</span>
+                            <span id="summaryQty">-</span>
+                        </div>
+                        <hr style="border: 1px solid #5a3d8e; margin: 1rem 0;">
+                        <div class="summary-item">
+                            <span class="total-price">Total:</span>
+                            <span class="total-price" id="totalPrice">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button class="order-btn" id="placeOrderBtn" disabled>Select a Drink to Continue</button>
+                    
+                    <div class="barista-output" id="baristaOutput" style="display: none;"></div>
+                </div>
+                <!-- ======= END Barista Robot ======= -->
+
+                <!-- Calculator -->
+                <div class="game-container" role="region" aria-label="Calculator application">
+                    <h3>🔢 Calculator</h3>
+                    <div class="calc-display" id="calcDisplay" aria-live="polite" aria-atomic="true" role="textbox" tabindex="0">0</div>
+                    <div class="calc-buttons" role="group" aria-label="Calculator buttons">
+                        <button type="button" class="calc-btn" data-value="7">7</button>
+                        <button type="button" class="calc-btn" data-value="8">8</button>
+                        <button type="button" class="calc-btn" data-value="9">9</button>
+                        <button type="button" class="calc-btn" data-value="/">/</button>
+                        <button type="button" class="calc-btn" data-value="4">4</button>
+                        <button type="button" class="calc-btn" data-value="5">5</button>
+                        <button type="button" class="calc-btn" data-value="6">6</button>
+                        <button type="button" class="calc-btn" data-value="*">×</button>
+                        <button type="button" class="calc-btn" data-value="1">1</button>
+                        <button type="button" class="calc-btn" data-value="2">2</button>
+                        <button type="button" class="calc-btn" data-value="3">3</button>
+                        <button type="button" class="calc-btn" data-value="-">-</button>
+                        <button type="button" class="calc-btn" data-value="0">0</button>
+                        <button type="button" class="calc-btn" data-value=".">.</button>
+                        <button type="button" class="calc-btn" id="equalsBtn">=</button>
+                        <button type="button" class="calc-btn" data-value="+">+</button>
+                    </div>
+                    <button type="button" class="app-btn" id="clearBtn" style="margin-top: 1rem;">Clear</button>
+                </div>
+
+                <!-- Rock Paper Scissors -->
+                <div class="game-container" role="region" aria-label="Rock Paper Scissors game">
+                    <h3>✊✋✌️ Rock Paper Scissors</h3>
+                    <p style="color: #b0b0b0; margin-bottom: 1rem;">Choose your move!</p>
+                    <button type="button" class="app-btn" data-choice="rock" aria-pressed="false">🤨 Rock</button>
+                    <button type="button" class="app-btn" data-choice="paper" aria-pressed="false">📄 Paper</button>
+                    <button type="button" class="app-btn" data-choice="scissors" aria-pressed="false">✂️ Scissors</button>
+                    <div id="rpsOutput" class="output-box" aria-live="polite"></div>
+                    <div id="rpsScore" style="color: #ffffff; font-size: 1.2rem; margin-top: 1rem; font-weight: bold;"></div>
+                </div>
+
+                <!-- Snake Game -->
+                <div class="game-container" role="region" aria-label="Snake game">
+                    <h3>🐍 Snake Game</h3>
+                    <p style="color: #b0b0b0; margin-bottom: 1rem;">Use arrow keys to control the snake!</p>
+                    <canvas id="snakeCanvas" class="snake-canvas" width="400" height="400" aria-label="Snake game canvas" role="img" tabindex="0"></canvas>
+                    <div style="color: #ffffff; font-size: 1.3rem; margin: 1rem 0;">
+                        Score: <span id="snakeScore" aria-live="polite" aria-atomic="true">0</span>
+                    </div>
+                    <button type="button" class="app-btn" id="snakeResetBtn">New Game</button>
+                </div>
+
+                <!-- Memory Matching Game -->
+                <div class="game-container" role="region" aria-label="Memory Matching game">
+                    <h3>🎴 Memory Matching Game</h3>
+                    <p style="color: #b0b0b0; margin-bottom: 1rem;">Match all the pairs!</p>
+                    <div style="color: #ffffff; font-size: 1.2rem; margin-bottom: 1rem;">
+                        Moves: <span id="memoryMoves" aria-live="polite" aria-atomic="true">0</span> | Matches: <span id="memoryMatches" aria-live="polite" aria-atomic="true">0</span>/8
+                    </div>
+                    <div id="memoryGrid" class="memory-grid" role="grid" tabindex="0" aria-label="Memory card grid"></div>
+                    <button type="button" class="app-btn" id="memoryResetBtn" style="margin-top: 1rem;">New Game</button>
+                </div>
+            </section>
+
+            <section id="contact" tabindex="-1">
+                <h2>Contact Information</h2>
+                <div class="contact-info">
+                    <address class="contact-card" tabIndex="0" aria-label="Email address">
+                        <h3>📧 Email</h3>
+                        <p><a href="mailto:warrenn@gmail.com" style="color:#b0b0b0; text-decoration:none;">warrenn@gmail.com</a></p>
+                    </address>
+                    <div class="contact-card" tabIndex="0" aria-label="University">
+                        <h3>🎓 University</h3>
+                        <p>Murdoch University Dubai</p>
+                    </div>
+                    <div class="contact-card" tabIndex="0" aria-label="Student ID">
+                        <h3>🆔 Student ID</h3>
+                        <p>35731273</p>
+                    </div>
+                    <div class="contact-card" tabIndex="0" aria-label="Location">
+                        <h3>📍 Location</h3>
+                        <p>Dubai, UAE</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Warren Naik. All rights reserved.</p>
+            <p>Licensed under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // -----------------------------
+        // Barista Robot Enhanced Script
+        // -----------------------------
+        (function() {
+            // Barista Robot Enhanced
+            let selectedDrink = null;
+            let selectedSize = 'Medium';
+            let selectedAddons = [];
+            let quantity = 1;
+
+            const drinkCards = document.querySelectorAll('.drink-card');
+            const sizeButtons = document.querySelectorAll('.size-options .option-btn');
+            const addonButtons = document.querySelectorAll('.addon-options .option-btn');
+            const qtyMinus = document.getElementById('qtyMinus');
+            const qtyPlus = document.getElementById('qtyPlus');
+            const qtyDisplay = document.getElementById('qtyDisplay');
+            const orderSummary = document.getElementById('orderSummary');
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+            const baristaOutput = document.getElementById('baristaOutput');
+
+            drinkCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    drinkCards.forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    selectedDrink = {
+                        name: card.dataset.drink,
+                        price: parseFloat(card.dataset.price)
+                    };
+                    updateOrder();
+                });
+            });
+
+            sizeButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sizeButtons.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-checked', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-checked', 'true');
+                    selectedSize = btn.dataset.size;
+                    updateOrder();
+                });
+            });
+
+            addonButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.classList.toggle('active');
+                    const pressed = btn.getAttribute('aria-pressed') === 'true';
+                    btn.setAttribute('aria-pressed', (!pressed).toString());
+
+                    const addon = {
+                        name: btn.dataset.addon,
+                        price: parseFloat(btn.dataset.addonPrice)
+                    };
+                    
+                    const index = selectedAddons.findIndex(a => a.name === addon.name);
+                    if (index > -1) {
+                        selectedAddons.splice(index, 1);
+                    } else {
+                        selectedAddons.push(addon);
+                    }
+                    updateOrder();
+                });
+            });
+
+            qtyMinus.addEventListener('click', () => {
+                if (quantity > 1) {
+                    quantity--;
+                    qtyDisplay.textContent = quantity;
+                    updateOrder();
+                }
+            });
+
+            qtyPlus.addEventListener('click', () => {
+                quantity++;
+                qtyDisplay.textContent = quantity;
+                updateOrder();
+            });
+
+            function updateOrder() {
+                if (!selectedDrink) {
+                    orderSummary.style.display = 'none';
+                    placeOrderBtn.disabled = true;
+                    placeOrderBtn.textContent = 'Select a Drink to Continue';
+                    return;
+                }
+
+                orderSummary.style.display = 'block';
+                placeOrderBtn.disabled = false;
+                placeOrderBtn.textContent = 'Place Order';
+
+                document.getElementById('summaryDrink').textContent = selectedDrink.name;
+                document.getElementById('summarySize').textContent = selectedSize;
+                document.getElementById('summaryQty').textContent = quantity;
+
+                let totalPrice = selectedDrink.price;
+
+                const sizeBtn = document.querySelector('.size-options .option-btn.active');
+                if (sizeBtn && sizeBtn.dataset.priceMod) {
+                    totalPrice += parseFloat(sizeBtn.dataset.priceMod);
+                }
+
+                if (selectedAddons.length > 0) {
+                    document.getElementById('summaryAddons').style.display = 'flex';
+                    document.getElementById('summaryAddonsList').textContent = 
+                        selectedAddons.map(a => a.name).join(', ');
+                    selectedAddons.forEach(addon => totalPrice += addon.price);
+                } else {
+                    document.getElementById('summaryAddons').style.display = 'none';
+                }
+
+                totalPrice *= quantity;
+                document.getElementById('totalPrice').textContent = '$' + totalPrice.toFixed(2);
+            }
+
+            placeOrderBtn.addEventListener('click', () => {
+                if (!selectedDrink) return;
+
+                const sizeBtn = document.querySelector('.size-options .option-btn.active');
+                let totalPrice = selectedDrink.price;
+                if (sizeBtn && sizeBtn.dataset.priceMod) {
+                    totalPrice += parseFloat(sizeBtn.dataset.priceMod);
+                }
+                selectedAddons.forEach(addon => totalPrice += addon.price);
+                totalPrice *= quantity;
+
+                const addonText = selectedAddons.length > 0 
+                    ? `<br>Add-ons: ${selectedAddons.map(a => a.name).join(', ')}`
+                    : '';
+
+                baristaOutput.style.display = 'block';
+                baristaOutput.innerHTML = `
+                    <strong>🤖 Barista Bot says:</strong><br><br>
+                    "Excellent choice! I'm preparing your order right now!"<br><br>
+                    <strong>📋 Your Order:</strong><br>
+                    ${quantity} × ${selectedSize} ${selectedDrink.name}${addonText}<br><br>
+                    <strong>💵 Total: $${totalPrice.toFixed(2)}</strong><br><br>
+                    "Your delicious ${selectedDrink.name} will be ready in just a moment! ☕✨"<br>
+                    <em style="color: #8a2be2;">Estimated wait time: 3-5 minutes</em>
+                `;
+
+                baristaOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        })();
+
+        // -----------------------------
+        // Calculator
+        // -----------------------------
+        const calcDisplay = document.getElementById('calcDisplay');
+        let calcValue = '0';
+
+        function updateCalcDisplay() {
+            calcDisplay.textContent = calcValue;
+        }
+
+        function appendCalc(val) {
+            if (calcValue === '0' && val !== '.') {
+                calcValue = val;
+            } else {
+                calcValue += val;
+            }
+            updateCalcDisplay();
+        }
+
+        function clearCalc() {
+            calcValue = '0';
+            updateCalcDisplay();
+        }
+
+        // Simple safe evaluation for calculator
+        function calculateResult() {
+            try {
+                // Replace multiplication symbol for eval
+                const sanitized = calcValue.replace(/×/g, '*');
+                // Disallow anything but digits and math operators for safety
+                if (/^[0-9+\-*/.() ]+$/.test(sanitized)) {
+                    // eslint-disable-next-line no-eval
+                    let result = eval(sanitized);
+                    if (result === undefined || result === null || Number.isNaN(result)) {
+                        throw new Error('Invalid calculation');
+                    }
+                    calcValue = result.toString();
+                    updateCalcDisplay();
+                } else {
+                    throw new Error('Invalid characters');
+                }
+            } catch {
+                calcDisplay.textContent = 'Error';
+                calcValue = '0';
+            }
+        }
+
+        document.querySelectorAll('.calc-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = btn.getAttribute('data-value');
+                if (val) {
+                    appendCalc(val);
+                }
+            });
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', clearCalc);
+        document.getElementById('equalsBtn').addEventListener('click', calculateResult);
+
+        // -----------------------------
+        // Rock Paper Scissors
+        // -----------------------------
+        let rpsScore = { player: 0, computer: 0 };
+
+        document.querySelectorAll('.game-container[aria-label="Rock Paper Scissors game"] .app-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                playRPS(button.getAttribute('data-choice'));
+            });
+        });
+
+        function playRPS(playerChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+            const output = document.getElementById('rpsOutput');
+            const scoreDiv = document.getElementById('rpsScore');
+
+            const emojis = {
+                rock: '🤨',
+                paper: '📄',
+                scissors: '✂️'
+            };
+
+            let result = '';
+
+            if (playerChoice === computerChoice) {
+                result = "It's a tie!";
+            } else if (
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                result = '🎉 You win!';
+                rpsScore.player++;
+            } else {
+                result = '😞 Computer wins!';
+                rpsScore.computer++;
+            }
+
+            output.innerHTML = `
+                <strong>Your choice:</strong> ${emojis[playerChoice]} ${playerChoice.toUpperCase()}<br>
+                <strong>Computer's choice:</strong> ${emojis[computerChoice]} ${computerChoice.toUpperCase()}<br><br>
+                <strong style="font-size: 1.4rem;">${result}</strong>
+            `;
+
+            scoreDiv.textContent = `Score - You: ${rpsScore.player} | Computer: ${rpsScore.computer}`;
+        }
+
+        // -----------------------------
+        // Smooth scrolling for nav
+        // -----------------------------
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    target.focus({ preventScroll: true });
+                }
+            });
+        });
+
+        // -----------------------------
+        // Snake Game
+        // -----------------------------
+        const canvas = document.getElementById('snakeCanvas');
+        const ctx = canvas.getContext('2d');
+        const gridSize = 20;
+        const tileCount = 20;
+
+        let snake = [{ x: 10, y: 10 }];
+        let food = { x: 15, y: 15 };
+        let dx = 0;
+        let dy = 0;
+        let score = 0;
+        let gameLoop = null;
+
+        function drawSnakeGame() {
+            ctx.fillStyle = '#0a0a0a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#ffffff';
+            snake.forEach(segment => {
+                ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize - 2, gridSize - 2);
+            });
+
+            ctx.fillStyle = '#888';
+            ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
+        }
+
+        function updateSnake() {
+            const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+            if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+                resetSnake();
+                return;
+            }
+
+            if (snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+                resetSnake();
+                return;
+            }
+
+            snake.unshift(head);
+
+            if (head.x === food.x && head.y === food.y) {
+                score++;
+                document.getElementById('snakeScore').textContent = score;
+                food = {
+                    x: Math.floor(Math.random() * tileCount),
+                    y: Math.floor(Math.random() * tileCount)
+                };
+            } else {
+                snake.pop();
+            }
+
+            drawSnakeGame();
+        }
+
+        function startSnake() {
+            if (!gameLoop) {
+                gameLoop = setInterval(updateSnake, 100);
+            }
+        }
+
+        function resetSnake() {
+            clearInterval(gameLoop);
+            gameLoop = null;
+            snake = [{ x: 10, y: 10 }];
+            food = { x: 15, y: 15 };
+            dx = 0;
+            dy = 0;
+            score = 0;
+            document.getElementById('snakeScore').textContent = score;
+            drawSnakeGame();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' && dy === 0) { dx = 0; dy = -1; startSnake(); }
+            else if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = 1; startSnake(); }
+            else if (e.key === 'ArrowLeft' && dx === 0) { dx = -1; dy = 0; startSnake(); }
+            else if (e.key === 'ArrowRight' && dx === 0) { dx = 1; dy = 0; startSnake(); }
+        });
+
+        document.getElementById('snakeResetBtn').addEventListener('click', resetSnake);
+
+        drawSnakeGame();
+
+        // -----------------------------
+        // Memory Matching Game
+        // -----------------------------
+        const emojis = ['🎮', '🎨', '🎵', '🎯', '🎲', '🎪', '🎭', '🎬'];
+        let memoryCards = [...emojis, ...emojis];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function createMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            memoryCards = shuffleArray([...emojis, ...emojis]);
+
+            memoryCards.forEach((emoji, index) => {
+                const card = document.createElement('button');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.setAttribute('aria-label', 'Memory card');
+                card.setAttribute('aria-pressed', 'false');
+                card.textContent = '?';
+                card.addEventListener('click', flipCard);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (flippedCards.length === 2) return;
+            if (this.classList.contains('flipped') || this.classList.contains('matched')) return;
+
+            this.textContent = this.dataset.emoji;
+            this.classList.add('flipped');
+            this.setAttribute('aria-pressed', 'true');
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('memoryMoves').textContent = moves;
+
+                setTimeout(checkMatch, 500);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('memoryMatches').textContent = matchedPairs;
+
+                if (matchedPairs === 8) {
+                    setTimeout(() => alert(`Congratulations! You won in ${moves} moves!`), 300);
+                }
+            } else {
+                card1.textContent = '?';
+                card2.textContent = '?';
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.setAttribute('aria-pressed', 'false');
+                card2.setAttribute('aria-pressed', 'false');
+            }
+
+            flippedCards = [];
+        }
+
+        function resetMemory() {
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            document.getElementById('memoryMoves').textContent = moves;
+            document.getElementById('memoryMatches').textContent = matchedPairs;
+            createMemoryGame();
+        }
+
+        document.getElementById('memoryResetBtn').addEventListener('click', resetMemory);
+
+        createMemoryGame();
+    </script>
+</body>
+</html>
